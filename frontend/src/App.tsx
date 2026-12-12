@@ -16,6 +16,12 @@ import { DashboardPage } from '@/pages/user/DashboardPage';
 import { AddExpensePage } from '@/pages/user/AddExpensePage';
 import { ExpensesPage } from '@/pages/user/ExpensesPage';
 import { DirectDebtsPage } from '@/pages/user/DirectDebtsPage';
+import { PayablesPage } from '@/pages/user/PayablesPage';
+import { ReceivablesPage } from '@/pages/user/ReceivablesPage';
+import { PaymentHistoryPage } from '@/pages/user/PaymentHistoryPage';
+import { SettleWithMemberPage } from '@/pages/user/SettleWithMemberPage';
+import { NotificationsPage } from '@/pages/user/NotificationsPage';
+import { SettingsPage } from '@/pages/user/SettingsPage';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Layers } from 'lucide-react';
 
@@ -111,7 +117,7 @@ export function App() {
                   element={
                     <ProtectedRoute>
                       <AppShell title="Money I Need to Pay">
-                        <PlaceholderPage title="Payables" phase="Phase 5" />
+                        <PayablesPage />
                       </AppShell>
                     </ProtectedRoute>
                   }
@@ -121,7 +127,7 @@ export function App() {
                   element={
                     <ProtectedRoute>
                       <AppShell title="Money I Need to Receive">
-                        <PlaceholderPage title="Receivables" phase="Phase 5" />
+                        <ReceivablesPage />
                       </AppShell>
                     </ProtectedRoute>
                   }
@@ -137,6 +143,26 @@ export function App() {
                   }
                 />
                 <Route
+                  path="/app/payment-history"
+                  element={
+                    <ProtectedRoute>
+                      <AppShell title="Payment History">
+                        <PaymentHistoryPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/app/settle/:memberId"
+                  element={
+                    <ProtectedRoute>
+                      <AppShell title="Settle Balance">
+                        <SettleWithMemberPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
                   path="/app/statements"
                   element={
                     <ProtectedRoute>
@@ -147,11 +173,21 @@ export function App() {
                   }
                 />
                 <Route
+                  path="/app/notifications"
+                  element={
+                    <ProtectedRoute>
+                      <AppShell title="Notifications">
+                        <NotificationsPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
                   path="/app/settings"
                   element={
                     <ProtectedRoute>
                       <AppShell title="Settings">
-                        <PlaceholderPage title="Settings" phase="Phase 5" />
+                        <SettingsPage />
                       </AppShell>
                     </ProtectedRoute>
                   }

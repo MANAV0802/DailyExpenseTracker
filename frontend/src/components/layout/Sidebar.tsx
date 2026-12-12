@@ -9,9 +9,13 @@ import {
   FileText,
   Sparkles,
   Settings,
+  History,
+  Bell,
+  Shield,
 } from 'lucide-react';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
 import { cn } from '@/utils/cn';
+import { useAuth } from '@/contexts/AuthContext';
 
 export interface NavItem {
   to: string;
@@ -25,7 +29,9 @@ export const USER_NAV_ITEMS: NavItem[] = [
   { to: '/app/payables', label: 'To Pay', icon: ArrowUpRight },
   { to: '/app/receivables', label: 'To Receive', icon: ArrowDownLeft },
   { to: '/app/debts', label: 'Direct Debts', icon: Handshake },
+  { to: '/app/payment-history', label: 'Payment History', icon: History },
   { to: '/app/statements', label: 'Statements', icon: FileText },
+  { to: '/app/notifications', label: 'Notifications', icon: Bell },
   { to: '/app/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -34,7 +40,12 @@ export const DEV_NAV_ITEMS: NavItem[] = import.meta.env.DEV
   : [];
 
 export function Sidebar() {
-  const items = [...USER_NAV_ITEMS, ...DEV_NAV_ITEMS];
+  const { isAdmin } = useAuth();
+  const items = [
+    ...USER_NAV_ITEMS,
+    ...(isAdmin ? [{ to: '/admin/dashboard', label: 'Admin Portal', icon: Shield }] : []),
+    ...DEV_NAV_ITEMS,
+  ];
 
   return (
     <aside

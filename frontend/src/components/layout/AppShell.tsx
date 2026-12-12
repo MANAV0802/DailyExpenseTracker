@@ -6,6 +6,7 @@ import { Sidebar, USER_NAV_ITEMS, DEV_NAV_ITEMS } from './Sidebar';
 import { Header } from './Header';
 import { MobileBottomNav } from './MobileBottomNav';
 import { LiquidGlass } from '@/components/glass/LiquidGlass';
+import { CommandPalette } from '@/components/common/CommandPalette';
 import { cn } from '@/utils/cn';
 
 interface AppShellProps {
@@ -31,6 +32,7 @@ export function AppShell({ title, children }: AppShellProps) {
       </div>
 
       <MobileBottomNav />
+      <CommandPalette />
 
       {/* Mobile Navigation Drawer */}
       <Drawer.Root open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} direction="left">
