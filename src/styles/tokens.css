@@ -1,0 +1,81 @@
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F3F6FB;
+  --bg-aurora-1: rgba(15, 157, 154, 0.10);
+  --bg-aurora-2: rgba(20, 43, 74, 0.08);
+  --surface: #FFFFFF;
+  --surface-2: #EDF1F8;
+  --surface-elevated: #FFFFFF;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.80);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-highlight: rgba(255, 255, 255, 0.90);
+  --border: #E2E8F0;
+  --primary: #142B4A;
+  --primary-fg: #FFFFFF;
+  --navy-900: #0B1F3A;
+  --accent: #0F9D9A;
+  --success: #16A36A;
+  --warning: #F59E0B;
+  --danger: #DC5353;
+  --dispute: #7C6AF2;
+  --text: #172B4D;
+  --text-muted: #5A6B82;
+  --text-faint: #6E7E94;
+  --ring: #0F9D9A;
+
+  --shadow-1: 0 1px 2px rgba(11, 31, 58, 0.05), 0 1px 3px rgba(11, 31, 58, 0.04);
+  --shadow-2: 0 8px 24px -6px rgba(11, 31, 58, 0.09), 0 2px 6px rgba(11, 31, 58, 0.04);
+  --shadow-3: 0 20px 48px -12px rgba(11, 31, 58, 0.16), 0 4px 12px rgba(11, 31, 58, 0.06);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #070D1A;
+  --bg-aurora-1: rgba(45, 212, 191, 0.12);
+  --bg-aurora-2: rgba(79, 140, 255, 0.14);
+  --surface: #0E1729;
+  --surface-2: #131F36;
+  --surface-elevated: #1A2A47;
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --border: rgba(148, 163, 184, 0.16);
+  --primary: #5B93FF;
+  --primary-fg: #07122A;
+  --navy-900: #0B1F3A;
+  --accent: #2DD4BF;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #FB7185;
+  --dispute: #A78BFA;
+  --text: #E8EEF8;
+  --text-muted: #9AA9C2;
+  --text-faint: #6B7A96;
+  --ring: #5EEAD4;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-2: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 20px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+html.theme-transitioning,
+html.theme-transitioning * {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transitioning,
+  html.theme-transitioning * {
+    transition-duration: 0ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'cv05' 1;
+}
