@@ -1,0 +1,4 @@
+-- Development Seed Data (Default Categories Template)
+-- Run only after teams exist or via bootstrap script.
+-- Example default categories inserted by bootstrap-admin.mjs:
+-- Food & Dining, Travel & Commute, Office & Supplies, Utilities & Software, Team Events, Miscellaneous
