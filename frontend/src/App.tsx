@@ -22,6 +22,15 @@ import { PaymentHistoryPage } from '@/pages/user/PaymentHistoryPage';
 import { SettleWithMemberPage } from '@/pages/user/SettleWithMemberPage';
 import { NotificationsPage } from '@/pages/user/NotificationsPage';
 import { SettingsPage } from '@/pages/user/SettingsPage';
+import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
+import { AdminMembersPage } from '@/pages/admin/AdminMembersPage';
+import { AdminExpensesPage } from '@/pages/admin/AdminExpensesPage';
+import { AdminPaymentsPage } from '@/pages/admin/AdminPaymentsPage';
+import { AdminDisputesPage } from '@/pages/admin/AdminDisputesPage';
+import { AdminCategoriesPage } from '@/pages/admin/AdminCategoriesPage';
+import { AdminBudgetsPage } from '@/pages/admin/AdminBudgetsPage';
+import { AdminAuditLogsPage } from '@/pages/admin/AdminAuditLogsPage';
+import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Layers } from 'lucide-react';
 
@@ -199,7 +208,87 @@ export function App() {
                   element={
                     <ProtectedRoute requireAdmin>
                       <AppShell title="Admin Dashboard">
-                        <PlaceholderPage title="Admin Dashboard" phase="Phase 6" />
+                        <AdminDashboardPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/members"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Members">
+                        <AdminMembersPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/expenses"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Global Expenses">
+                        <AdminExpensesPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/payments"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Payments Review">
+                        <AdminPaymentsPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/disputes"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Disputes">
+                        <AdminDisputesPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/categories"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Categories">
+                        <AdminCategoriesPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/budgets"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Budgets">
+                        <AdminBudgetsPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/audit-logs"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Audit Logs">
+                        <AdminAuditLogsPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/settings"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Settings">
+                        <AdminSettingsPage />
                       </AppShell>
                     </ProtectedRoute>
                   }
