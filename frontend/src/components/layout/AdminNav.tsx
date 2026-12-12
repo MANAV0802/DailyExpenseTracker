@@ -9,6 +9,7 @@ const ADMIN_LINKS = [
   { to: '/admin/disputes', label: 'Disputes' },
   { to: '/admin/categories', label: 'Categories' },
   { to: '/admin/budgets', label: 'Budgets' },
+  { to: '/admin/notifications', label: 'Notifications' },
   { to: '/admin/audit-logs', label: 'Audit Logs' },
   { to: '/admin/settings', label: 'Settings' },
 ];

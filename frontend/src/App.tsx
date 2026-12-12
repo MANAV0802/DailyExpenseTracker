@@ -31,6 +31,7 @@ import { AdminCategoriesPage } from '@/pages/admin/AdminCategoriesPage';
 import { AdminBudgetsPage } from '@/pages/admin/AdminBudgetsPage';
 import { AdminAuditLogsPage } from '@/pages/admin/AdminAuditLogsPage';
 import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
+import { AdminNotificationsPage } from '@/pages/admin/AdminNotificationsPage';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Layers } from 'lucide-react';
 
@@ -269,6 +270,16 @@ export function App() {
                     <ProtectedRoute requireAdmin>
                       <AppShell title="Admin · Budgets">
                         <AdminBudgetsPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/notifications"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Notifications">
+                        <AdminNotificationsPage />
                       </AppShell>
                     </ProtectedRoute>
                   }
