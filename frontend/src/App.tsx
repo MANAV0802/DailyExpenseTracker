@@ -35,6 +35,8 @@ import { AdminAuditLogsPage } from '@/pages/admin/AdminAuditLogsPage';
 import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 import { AdminNotificationsPage } from '@/pages/admin/AdminNotificationsPage';
 import { AdminReportsPage } from '@/pages/admin/AdminReportsPage';
+import { AdminMonthEndPage } from '@/pages/admin/AdminMonthEndPage';
+import { AdminSettlementsPage } from '@/pages/admin/AdminSettlementsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -281,6 +283,26 @@ export function App() {
                     <ProtectedRoute requireAdmin>
                       <AppShell title="Admin · Reports">
                         <AdminReportsPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/settlements"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Settlements">
+                        <AdminSettlementsPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/month-end"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Month-End">
+                        <AdminMonthEndPage />
                       </AppShell>
                     </ProtectedRoute>
                   }
