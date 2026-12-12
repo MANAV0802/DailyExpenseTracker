@@ -12,6 +12,10 @@ import { LoginPage } from '@/pages/auth/LoginPage';
 import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage';
 import { InviteAcceptPage } from '@/pages/auth/InviteAcceptPage';
+import { DashboardPage } from '@/pages/user/DashboardPage';
+import { AddExpensePage } from '@/pages/user/AddExpensePage';
+import { ExpensesPage } from '@/pages/user/ExpensesPage';
+import { DirectDebtsPage } from '@/pages/user/DirectDebtsPage';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Layers } from 'lucide-react';
 
@@ -77,7 +81,7 @@ export function App() {
                   element={
                     <ProtectedRoute>
                       <AppShell title="Dashboard">
-                        <PlaceholderPage title="User Dashboard" phase="Phase 4" />
+                        <DashboardPage />
                       </AppShell>
                     </ProtectedRoute>
                   }
@@ -87,7 +91,7 @@ export function App() {
                   element={
                     <ProtectedRoute>
                       <AppShell title="My Expenses">
-                        <PlaceholderPage title="My Expenses" phase="Phase 4" />
+                        <ExpensesPage />
                       </AppShell>
                     </ProtectedRoute>
                   }
@@ -97,7 +101,7 @@ export function App() {
                   element={
                     <ProtectedRoute>
                       <AppShell title="Add Expense">
-                        <PlaceholderPage title="Add Expense" phase="Phase 4" />
+                        <AddExpensePage />
                       </AppShell>
                     </ProtectedRoute>
                   }
@@ -127,7 +131,7 @@ export function App() {
                   element={
                     <ProtectedRoute>
                       <AppShell title="Direct Debts">
-                        <PlaceholderPage title="Direct Debts" phase="Phase 4" />
+                        <DirectDebtsPage />
                       </AppShell>
                     </ProtectedRoute>
                   }
