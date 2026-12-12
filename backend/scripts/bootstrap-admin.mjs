@@ -4,7 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { createClient } from '../frontend/node_modules/@supabase/supabase-js/dist/module/index.js';
+import { createClient } from '../../frontend/node_modules/@supabase/supabase-js/dist/index.mjs';
 
 function loadEnvLocal() {
   const envPath = path.resolve(process.cwd(), '.env.local');
