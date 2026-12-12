@@ -30,6 +30,7 @@ export const USER_NAV_ITEMS: NavItem[] = [
   { to: '/app/receivables', label: 'To Receive', icon: ArrowDownLeft },
   { to: '/app/debts', label: 'Direct Debts', icon: Handshake },
   { to: '/app/payment-history', label: 'Payment History', icon: History },
+  { to: '/app/reports', label: 'Reports', icon: FileText },
   { to: '/app/statements', label: 'Statements', icon: FileText },
   { to: '/app/notifications', label: 'Notifications', icon: Bell },
   { to: '/app/settings', label: 'Settings', icon: Settings },

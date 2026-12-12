@@ -22,6 +22,8 @@ import { PaymentHistoryPage } from '@/pages/user/PaymentHistoryPage';
 import { SettleWithMemberPage } from '@/pages/user/SettleWithMemberPage';
 import { NotificationsPage } from '@/pages/user/NotificationsPage';
 import { SettingsPage } from '@/pages/user/SettingsPage';
+import { ReportsPage } from '@/pages/user/ReportsPage';
+import { StatementsPage } from '@/pages/user/StatementsPage';
 import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
 import { AdminMembersPage } from '@/pages/admin/AdminMembersPage';
 import { AdminExpensesPage } from '@/pages/admin/AdminExpensesPage';
@@ -32,8 +34,7 @@ import { AdminBudgetsPage } from '@/pages/admin/AdminBudgetsPage';
 import { AdminAuditLogsPage } from '@/pages/admin/AdminAuditLogsPage';
 import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 import { AdminNotificationsPage } from '@/pages/admin/AdminNotificationsPage';
-import { EmptyState } from '@/components/common/EmptyState';
-import { Layers } from 'lucide-react';
+import { AdminReportsPage } from '@/pages/admin/AdminReportsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -43,16 +44,6 @@ const queryClient = new QueryClient({
     },
   },
 });
-
-function PlaceholderPage({ title, phase }: { title: string; phase: string }) {
-  return (
-    <EmptyState
-      icon={<Layers className="h-6 w-6" />}
-      title={title}
-      description={`Scheduled for ${phase}. Auth, database schema, and RLS are active.`}
-    />
-  );
-}
 
 export function App() {
   return (
@@ -173,11 +164,21 @@ export function App() {
                   }
                 />
                 <Route
+                  path="/app/reports"
+                  element={
+                    <ProtectedRoute>
+                      <AppShell title="Reports">
+                        <ReportsPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
                   path="/app/statements"
                   element={
                     <ProtectedRoute>
                       <AppShell title="Statements">
-                        <PlaceholderPage title="Monthly Statements" phase="Phase 8" />
+                        <StatementsPage />
                       </AppShell>
                     </ProtectedRoute>
                   }
@@ -270,6 +271,16 @@ export function App() {
                     <ProtectedRoute requireAdmin>
                       <AppShell title="Admin · Budgets">
                         <AdminBudgetsPage />
+                      </AppShell>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/reports"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AppShell title="Admin · Reports">
+                        <AdminReportsPage />
                       </AppShell>
                     </ProtectedRoute>
                   }

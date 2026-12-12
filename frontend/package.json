@@ -20,6 +20,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
     "framer-motion": "^11.15.0",
+    "jspdf": "^4.2.1",
     "lucide-react": "^0.468.0",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
@@ -30,6 +31,7 @@
     "sonner": "^1.7.1",
     "tailwind-merge": "^2.6.0",
     "vaul": "^1.1.2",
+    "xlsx": "^0.18.5",
     "zod": "^3.24.1"
   },
   "devDependencies": {
